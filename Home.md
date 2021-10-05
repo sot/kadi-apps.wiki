@@ -1,1 +1,1 @@
-Welcome to the ska_api wiki!
+See [[Setup]] notes.
