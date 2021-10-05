@@ -28,6 +28,18 @@ astromon.py  config.py
 ```
 Inside `config.py`, there is a `PASSWORDS` variable that specifies the location of a file with passwords.
 
+## Apache configuration
+
+The actual script being run is in
+```
+/proj/web-kadi-test/wsgi-scripts/ska_app.py
+```
+
+and this is set in `/proj/web-kadi-test/conf/extra-apps.conf`:
+```
+WSGIScriptAlias /ska_api /proj/${server_name}/wsgi-scripts/ska_app.py
+```
+
 ## To add a password
 
 I currently offer no endpoint to add/change users, so this needs to be done manually. Using the kadi-test environment (`/proj/sot/ska3/web-kadi-test`) run the following:
