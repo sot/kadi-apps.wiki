@@ -1,0 +1,40 @@
+The package has more or less the following structure:
+
+```
+.
+└── ska_api
+    ├── app.py                # the WSGI app
+    ├── authentication.py     # provides a utility class to perform authentication, a bare-bones flask-httpauth
+    ├── blueprints            # all different endpoints are contained in "blueprints":
+    │   ├── auth.py           # - provides endpoints for authentication/authorization
+    │   ├── astromon.py       # - provides endpoints to retrieve astromon images
+    │   └── private.py        # - an example blueprint that provides a method that requires authentication
+    └── settings
+        ├── devel.py          # configuration options to run locally
+        ├── production.py     # configuration options to run on kadi
+        └── test.py           # configuration options to run on kadi-test
+```
+
+Most configuration can actually live out of this repository. What is specified in the settings is the SKA_API_CONFIG_DIR directory. At configuration time, the app reads all python scripts in this directory. This allows configurations at the blueprint level.
+
+These are the values I am currently using:
+- devel: `SKA_API_CONFIG_DIR='/Users/javierg/SAO/flask_apps/api-data/web-kadi-test/config'`
+- test: `SKA_API_CONFIG_DIR='/proj/sot/ska/jgonzalez/apps/api-data/web-kadi-test/config'`
+
+In test, this directory currently looks like the following. Note that there is a config for a blueprint, and a top-level one that includes a top-level config:
+```
+jgonzale ~ $ ls /proj/sot/ska/jgonzalez/apps/api-data/web-kadi-test/config/
+astromon.py  config.py
+```
+Inside `config.py`, there is a `PASSWORDS` variable that specifies the location of a file with passwords.
+
+## To add a password
+
+I currently offer no endpoint to add/change users, so this needs to be done manually. Using the kadi-test environment (`/proj/sot/ska3/web-kadi-test`) run the following:
+```python
+from werkzeug.security import generate_password_hash
+import getpass
+password = getpass.getpass()
+encoded_pass = generate_password_hash(password, 'sha256')
+```
+and add the encoded password to the password file.
