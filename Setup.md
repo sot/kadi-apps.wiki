@@ -52,5 +52,13 @@ WSGIScriptAlias /ska_api /proj/${server_name}/wsgi-scripts/ska_app.py
 ```
 
 There are two ways to deploy the app:
-- Frontend on kadi. This needs changes in `http.conf` to add the corresponding directory
+- Frontend on kadi. This needs changes in `http.conf` to add the corresponding directory:
+  ```
+  Alias /ska/ /proj/${server_name}/htdocs/ska/
+  <Directory /proj/${server_name}/htdocs/ska>
+  Order deny,allow
+  Allow from all
+  </Directory>
+  ```
 - Frontend on icxc. This needs changes to add icxc to Access-Control-Allow-Origin.
+  Don't know how (https://github.com/sot/web-kadi/issues/7)
