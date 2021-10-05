@@ -28,7 +28,18 @@ astromon.py  config.py
 ```
 Inside `config.py`, there is a `PASSWORDS` variable that specifies the location of a file with passwords.
 
-## Apache configuration
+## Adding a password
+
+I currently offer no endpoint to add/change users, so this needs to be done manually. Using the kadi-test environment (`/proj/sot/ska3/web-kadi-test`) run the following:
+```python
+from werkzeug.security import generate_password_hash
+import getpass
+password = getpass.getpass()
+encoded_pass = generate_password_hash(password, 'sha256')
+```
+and add the encoded password to the password file.
+
+# Apache configuration
 
 The actual script being run is in
 ```
@@ -40,13 +51,6 @@ and this is set in `/proj/web-kadi-test/conf/extra-apps.conf`:
 WSGIScriptAlias /ska_api /proj/${server_name}/wsgi-scripts/ska_app.py
 ```
 
-## To add a password
-
-I currently offer no endpoint to add/change users, so this needs to be done manually. Using the kadi-test environment (`/proj/sot/ska3/web-kadi-test`) run the following:
-```python
-from werkzeug.security import generate_password_hash
-import getpass
-password = getpass.getpass()
-encoded_pass = generate_password_hash(password, 'sha256')
-```
-and add the encoded password to the password file.
+There are two ways to deploy the app:
+- Frontend on kadi. This needs changes in `http.conf` to add the corresponding directory
+- Frontend on icxc. This needs changes to add icxc to Access-Control-Allow-Origin.
