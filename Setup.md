@@ -51,6 +51,12 @@ and this is set in `/proj/web-kadi-test/conf/extra-apps.conf`:
 WSGIScriptAlias /ska_api /proj/${server_name}/wsgi-scripts/ska_app.py
 ```
 
+This is required for authentication to work:
+```
+WSGIPAssAuthorization On
+```
+otherwise, apache does not forward the `Authorization` header to the API.
+
 There are two ways to deploy the app:
 - Frontend on kadi. This needs changes in `http.conf` to add the corresponding directory:
   ```
