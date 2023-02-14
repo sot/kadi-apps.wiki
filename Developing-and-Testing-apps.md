@@ -20,3 +20,5 @@ change to the kadi-apps local directory and do:
 ./kadi_apps/app.py 
 ```
 
+Open http://127.0.0.1:5000
+
