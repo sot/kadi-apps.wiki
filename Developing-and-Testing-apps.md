@@ -9,7 +9,7 @@ conda env update --file environment.yml
 
 ## Kadi-apps configuration
 
-- Get the files I have in `/home/jgonzale/kadi-apps-config` and place them somewhere in your machine.
+- Get the files I have in `/home/jgonzale/kadi-apps-config` and place them somewhere in your machine. This includes a `config.py` file and a JSON file with devel credentials.
 - Edit the `config.py` file.
 - Edit `kadi_apps/settings/devel.py` in the local git repo. This file needs to be changed for each user (I know, not ideal). Change it so `KADI_APPS_CONFIG_DIR` points to where you placed the config files in the last step.
 
