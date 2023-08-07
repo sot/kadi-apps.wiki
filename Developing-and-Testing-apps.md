@@ -9,7 +9,7 @@ conda activate ska3-flight-web
 conda env update --file environment.yml
 ```
 
-This should be enough to run the unit tests. For some features (e.g. to test the astromon API locally) you might need to customize the configuration (see below)
+This should be enough to run the unit tests. For some features (e.g. to test the astromon API using a development flask server locally) you might need to customize the configuration (see below)
 
 ## Costum Kadi-apps configuration
 
