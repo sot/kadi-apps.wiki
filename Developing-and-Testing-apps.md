@@ -24,8 +24,9 @@ change to the kadi-apps local repository and do:
 ```
 ./kadi_apps/app.py 
 ```
-
 Open http://127.0.0.1:5000
+
+If you are trying to test out of the repo you may need to set PYTHONPATH to include kadi_apps -- otherwise you'll be testing agains the kadi_apps installed in your environment.
 
 ## Custom port
 
