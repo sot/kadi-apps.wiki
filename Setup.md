@@ -30,7 +30,7 @@ Inside `config.py`, there is a `PASSWORDS` variable that specifies the location 
 
 ## Adding a password
 
-I currently offer no endpoint to add/change users, so this needs to be done manually. Using the kadi-test environment (`/proj/sot/ska3/web-kadi-test`) run the following:
+I currently offer no endpoint to add/change users, so this needs to be done manually. As user kadi, using the kadi-test environment (`/export/servers/kadi/ska3`) run the following:
 ```python
 from werkzeug.security import generate_password_hash
 import getpass
