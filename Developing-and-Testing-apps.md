@@ -11,7 +11,7 @@ conda env update --file environment.yml
 
 This should be enough to run the unit tests. For some features (e.g. to test the astromon API using a development flask server locally) you might need to customize the configuration (see below)
 
-## Costum Kadi-apps configuration
+## Custom Kadi-apps configuration
 
 - Get the files I have in `/home/jgonzale/kadi-apps-config` and place them somewhere in your machine. This includes a `config.py` file and a JSON file with devel credentials.
 - Edit the `config.py` file to point to files in your system.
